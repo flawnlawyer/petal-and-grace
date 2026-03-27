@@ -1,0 +1,185 @@
+/* ============================================================
+   PETAL & GRACE — Hero
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Background image with CSS fallback gradient */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--dark-mid);           /* fallback */
+  background-image:
+    url('https://images.unsplash.com/photo-1487530811015-780bfe02e7f8?w=1800&q=80&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.06);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.06) translateY(0); }
+  to   { transform: scale(1.13) translateY(-1.5%); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    rgba(20,10,16,0.78) 0%,
+    rgba(20,10,16,0.42) 55%,
+    rgba(181,83,106,0.14) 100%
+  );
+}
+
+/* Bottom fade into blush-pale for seamless section blend */
+.hero-fade-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--dark));
+  pointer-events: none;
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--nav-h) + 2rem) var(--page-pad-sm) 4rem;
+  max-width: 760px;
+  width: 100%;
+}
+
+.hero-label {
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.2rem;
+  display: block;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.3s var(--ease-smooth) forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1.4rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s var(--ease-smooth) forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,252,250,0.8);
+  max-width: 500px;
+  margin-bottom: 2.4rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.9s var(--ease-smooth) forwards;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 1.2s var(--ease-smooth) forwards;
+}
+
+.hero-actions .btn-primary,
+.hero-actions .btn-secondary {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Petals layer */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  border-radius: 0 80% 0 80%;
+  background: radial-gradient(ellipse at 40% 40%, rgba(240,214,220,0.65), rgba(181,83,106,0.2));
+  animation: petalFall linear infinite;
+  will-change: transform;
+}
+
+@keyframes petalFall {
+  0%   { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 0; }
+  8%   { opacity: 1; }
+  88%  { opacity: 0.5; }
+  100% { transform: translateY(110dvh) rotate(540deg) translateX(80px); opacity: 0; }
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 2s ease forwards;
+}
+
+.scroll-cue span {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,252,250,0.45);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(194,151,58,0.8), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.8; }
+  50%       { transform: scaleY(0.35); opacity: 0.25; }
+}
+
+/* ── Responsive ── */
+@media (min-width: 480px) {
+  .hero-content { padding-left: var(--page-pad); padding-right: var(--page-pad); }
+  .hero-actions { flex-direction: row; flex-wrap: wrap; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary { width: auto; }
+}
+
+@media (min-width: 768px) {
+  .hero-content { padding-top: calc(var(--nav-h) + 4rem); }
+}
